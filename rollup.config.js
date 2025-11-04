@@ -40,10 +40,11 @@ module.exports = [
         output: {
             file: pkg.browser.replace(/\.js$/, '.mjs'),
             format: 'esm',
+            exports: "named"
         },
         plugins: [
             resolve(),
-            commonjs(),
+            commonjs({ named: ["parse", "stringify"] }),
         ],
     },
     // ES6 Modules Minified
@@ -52,10 +53,11 @@ module.exports = [
         output: {
             file: pkg.browser.replace(/\.js$/, '.min.mjs'),
             format: 'esm',
+            exports: "named"
         },
         plugins: [
             resolve(),
-            commonjs(),
+            commonjs({ named: ["parse", "stringify"] }),
             terser(),
         ],
     },
